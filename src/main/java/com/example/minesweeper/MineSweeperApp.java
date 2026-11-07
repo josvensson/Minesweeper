@@ -18,8 +18,8 @@ public class MineSweeperApp extends Application {
         for (int row = 0; row < 5; row++) {
             for (int col = 0; col < 5; col++) {
                 Button button = new Button();
-                button.setPrefSize(150,150);
-                gridPane.add(button,col,row);
+                button.setPrefSize(150, 150);
+                gridPane.add(button, col, row);
 
 
             }
