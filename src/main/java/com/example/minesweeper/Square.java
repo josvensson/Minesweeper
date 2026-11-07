@@ -15,8 +15,14 @@ public class Square {
         this.col = col;
     }
 
+    public int getRow() {
+        return row;
+    }
 
-    //public void toggleFlag(){
+    public int getCol() {
+        return col;
+    }
+//public void toggleFlag(){
     // PSEUDOKOD
     //	IF rutan inte är öppnad
     //
