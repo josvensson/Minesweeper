@@ -15,6 +15,7 @@ public class Square {
         this.col = col;
     }
 
+    //GETTERS
     public int getRow() {
         return row;
     }
@@ -22,7 +23,24 @@ public class Square {
     public int getCol() {
         return col;
     }
-//public void toggleFlag(){
+
+    public int getNearbyMines() {
+        return nearbyMines;
+    }
+
+    public boolean isMine() {
+        return mine;
+    }
+
+    public boolean isFlagged() {
+        return flagged;
+    }
+
+    public boolean isRevealed() {
+        return revealed;
+    }
+
+    //public void toggleFlag(){
     // PSEUDOKOD
     //	IF rutan inte är öppnad
     //
