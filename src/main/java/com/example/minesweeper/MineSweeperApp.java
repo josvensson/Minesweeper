@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
@@ -15,10 +16,22 @@ public class MineSweeperApp extends Application {
         GridPane gridPane = new GridPane();
 
         // 2. KOMPONENTER
-        for (int row = 0; row < 5; row++) {
-            for (int col = 0; col < 5; col++) {
+        Board board = new Board();
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                Square square = board.getSquare(row, col);
                 Button button = new Button();
-                button.setPrefSize(150, 150);
+                //VISAR ALLA KORDINATER
+//              button.setText(square.getRow() + "," + square.getCol());
+                button.setPrefSize(40, 40);
+                button.setOnMouseClicked(event -> {
+                    if (event.getButton() == MouseButton.PRIMARY) {
+                        button.setText(square.getRow() + "," + square.getCol());
+                    } else if (event.getButton() == MouseButton.SECONDARY) {
+                        button.setText("\uD83D\uDEA9");
+
+                    }
+                });
                 gridPane.add(button, col, row);
 
 
@@ -43,8 +56,10 @@ public class MineSweeperApp extends Application {
         stage.setResizable(false);
         stage.getIcons().add(icon);
 
+
         // 7. VISA FÖNSTER
         stage.show();
+
 
     }
 }
