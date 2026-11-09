@@ -21,10 +21,15 @@ public class MineSweeperApp extends Application {
 
         // 2. KOMPONENTER
         Board board = new Board();
+        board.placeMines();
+
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
+
                 Square square = board.getSquare(row, col);
+
                 Button button = new Button();
+
                 //VISAR ALLA KORDINATER
 //              button.setText(square.getRow() + "," + square.getCol());
                 button.setPrefSize(40, 40);
@@ -37,6 +42,10 @@ public class MineSweeperApp extends Application {
                     }
                 });
 
+
+                // BOMBTEST
+               // if (square.isMine()) {button.setText("💣");}
+                
                 gridPane.add(button, col, row);
 
 

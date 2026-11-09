@@ -40,6 +40,10 @@ public class Square {
         return revealed;
     }
 
+    public void setMine() {
+        mine = true;
+    }
+
     //public void toggleFlag(){
     // PSEUDOKOD
     //	IF rutan inte är öppnad
