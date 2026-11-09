@@ -7,6 +7,7 @@ import javafx.scene.image.Image;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
+import javafx.geometry.Pos;
 
 public class MineSweeperApp extends Application {
     @Override
@@ -14,6 +15,9 @@ public class MineSweeperApp extends Application {
         //GRIDPANE SKAPAR ETT RUTNÄT Layouten i själva scenen
         // 1. LAYOUTS
         GridPane gridPane = new GridPane();
+        gridPane.setAlignment(Pos.CENTER);
+        gridPane.setStyle("-fx-background-color: linear-gradient(to bottom, #B8F2E6, #FFF1B6);");
+
 
         // 2. KOMPONENTER
         Board board = new Board();
@@ -24,21 +28,21 @@ public class MineSweeperApp extends Application {
                 //VISAR ALLA KORDINATER
 //              button.setText(square.getRow() + "," + square.getCol());
                 button.setPrefSize(40, 40);
+                button.setStyle("-fx-background-radius: 10;" + "-fx-border-radius: 10;");
                 button.setOnMouseClicked(event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
                         button.setText(square.getRow() + "," + square.getCol());
                     } else if (event.getButton() == MouseButton.SECONDARY) {
                         button.setText("\uD83D\uDEA9");
-
                     }
                 });
+
                 gridPane.add(button, col, row);
 
 
             }
         }
         // 3. LÄGG TILL KOMPONENTER I LAYOUT.
-
 
         // 4. BILDER
         Image icon = new Image(getClass().getResourceAsStream("/com/example/minesweeper/icon1.png"));
