@@ -22,6 +22,8 @@ public class MineSweeperApp extends Application {
         // 2. KOMPONENTER
         Board board = new Board();
         board.placeMines();
+        board.calculateNearbyMines();
+
 
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
@@ -30,13 +32,13 @@ public class MineSweeperApp extends Application {
 
                 Button button = new Button();
 
+
                 //VISAR ALLA KORDINATER
-//              button.setText(square.getRow() + "," + square.getCol());
                 button.setPrefSize(40, 40);
                 button.setStyle("-fx-background-radius: 10;" + "-fx-border-radius: 10;");
                 button.setOnMouseClicked(event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
-                        button.setText(square.getRow() + "," + square.getCol());
+                        button.setText(String.valueOf(square.getNearbyMines()));
                     } else if (event.getButton() == MouseButton.SECONDARY) {
                         button.setText("\uD83D\uDEA9");
                     }
@@ -44,8 +46,12 @@ public class MineSweeperApp extends Application {
 
 
                 // BOMBTEST
-               // if (square.isMine()) {button.setText("💣");}
-                
+                if (square.isMine()) {
+                    button.setText("💣");
+                } else {
+                    button.setText(String.valueOf(square.getNearbyMines()));
+                }
+
                 gridPane.add(button, col, row);
 
 

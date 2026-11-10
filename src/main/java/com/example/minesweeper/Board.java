@@ -1,5 +1,7 @@
 package com.example.minesweeper;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class Board {
@@ -24,7 +26,7 @@ public class Board {
         return squares[row][col];
     }
 
-    //random(rows) istället för siffra föra tt göra den dynamisk!
+    //random(rows) istället för siffra för att göra den dynamisk!
     public void placeMines() {
         Random random = new Random();
         int placedMines = 0;
@@ -38,10 +40,53 @@ public class Board {
                 placedMines++;
 
             }
-
-
         }
     }
+
+    // Hämtar alla angränsande rutor till den angivna positionen
+    // Metoden kontrollerar även att alla grannrutor ligger inne på planen och inte utanför
+    // Rutan själv räknas inte med.
+    public List<Square> getAdjacentSquares(int row, int col) {
+        List<Square> adjacentSquares = new ArrayList<>();
+        for (int rowOffset = -1; rowOffset <= 1; rowOffset++) {
+            for (int colOffset = -1; colOffset <= 1; colOffset++) {
+                if (rowOffset == 0 && colOffset == 0) {
+                    continue;
+                }
+
+                int newRow = row + rowOffset;
+                int newCol = col + colOffset;
+
+                if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols) {
+                    Square adjacentSquare = getSquare(newRow, newCol);
+                    adjacentSquares.add(adjacentSquare);
+                }
+            }
+        }
+        return adjacentSquares;
+    }
+
+    // Sparar hur många minor som finns runt rutan
+    public void calculateNearbyMines() {
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                Square square = getSquare(row, col);
+                if (!square.isMine()) {
+                    int count = 0;
+
+                    for (Square adjacent : getAdjacentSquares(row, col)) {
+                        if (adjacent.isMine()) {
+                            count++;
+                        }
+                    }
+                    square.setNearbyMines(count);
+                }
+            }
+        }
+
+    }
+
+
 }
     /*public void printBoard() {
         System.out.print("(" + squares[row][col].getRow() + "," + squares[row][col].getCol() + ")");
