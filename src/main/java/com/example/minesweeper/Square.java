@@ -44,6 +44,10 @@ public class Square {
         mine = true;
     }
 
+    public void setNearbyMines(int nearbyMines) {
+        this.nearbyMines = nearbyMines;
+    }
+
     //public void toggleFlag(){
     // PSEUDOKOD
     //	IF rutan inte är öppnad
