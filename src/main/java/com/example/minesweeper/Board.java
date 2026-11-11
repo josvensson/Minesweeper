@@ -86,11 +86,23 @@ public class Board {
 
     }
 
+    /*** Öppnar en ruta på spelplanen
+     *   Om rutan har 0 angränsande minor öppnas även grannrutorna rekursivt
+     */
+    public void reveal(Square square) {
+        if (square.isRevealed() || square.isFlagged()) {
+            return;
+        }
+        square.setRevealed(true);
+        if (square.getNearbyMines() == 0) {
+            List<Square> adjacentSquares =
+                    getAdjacentSquares(square.getRow(), square.getCol());
+            for (Square adjacent : adjacentSquares) {
+                reveal(adjacent);
+            }
+        }
+    }
 
 }
-    /*public void printBoard() {
-        System.out.print("(" + squares[row][col].getRow() + "," + squares[row][col].getCol() + ")");
-
-    }*/
 
 
