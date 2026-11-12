@@ -36,8 +36,7 @@ public class MineSweeperApp extends Application {
 
                 //BUTTON OCH KNAPP LOGIK HÄR
                 button.setPrefSize(40, 40);
-                button.setStyle("-fx-background-color: #FFF8DC;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: black;" + "-fx-border-width: 0.5;");
-                button.setOnMouseClicked(event -> {
+                button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");                button.setOnMouseClicked(event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
                         board.reveal(square);
                         updateBoard(board, buttons);
@@ -78,9 +77,7 @@ public class MineSweeperApp extends Application {
                 Button button = buttons[row][col];
 
                 if (square.isRevealed()) {
-                    button.setStyle("-fx-background-color: #E6D5B8 ;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: black;" + "-fx-border-width: 0.5;" + "-fx-font-weight: bold;");
-
-                    if (square.isMine()) {
+                    button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");                    if (square.isMine()) {
                         button.setText("\uD83D\uDCA3");
                     } else {
                         int mines = square.getNearbyMines();
@@ -93,8 +90,7 @@ public class MineSweeperApp extends Application {
                     }
                 } else {
                     //ICKE REVEALAD RUTA
-                    button.setStyle("-fx-background-color: #FFF8DC;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: black;" + "-fx-border-width: 0.5;" + "-fx-font-weight: bold;");
-                }
+                    button.setStyle("-fx-background-color: #FFF3E6;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FFC8DE;" + "-fx-border-width: 1;" + "-fx-font-weight: bold;");                }
             }
         }
     }
