@@ -2,6 +2,7 @@ package com.example.minesweeper;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseButton;
@@ -38,9 +39,19 @@ public class MineSweeperApp extends Application {
                 button.setPrefSize(40, 40);
                 button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");
                 button.setOnMouseClicked(event -> {
+                    if (board.isGameOver()){
+                        return;
+                    }
                     if (event.getButton() == MouseButton.PRIMARY) {
                         board.reveal(square);
                         updateBoard(board, buttons);
+                        if (board.isGameOver()){
+                            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                            alert.setTitle("Game Over");
+                            alert.setHeaderText(null);
+                            alert.setContentText("You hit a mine!");
+                            alert.showAndWait();
+                        }
                     } else if (event.getButton() == MouseButton.SECONDARY) {
                         square.setFlagged(!square.isFlagged());
                         updateBoard(board, buttons);

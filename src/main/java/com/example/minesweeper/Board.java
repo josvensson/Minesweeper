@@ -8,8 +8,16 @@ public class Board {
     private int rows = 8;
     private int cols = 8;
     private int mineCount = 9;
+    private boolean gameOver;
     private Square[][] squares;
 
+    public boolean isGameOver() {
+        return gameOver;
+    }
+
+    public void setGameOver(boolean gameOver) {
+        this.gameOver = gameOver;
+    }
 
     public Board() {
         squares = new Square[rows][cols];
@@ -100,6 +108,10 @@ public class Board {
             for (Square adjacent : adjacentSquares) {
                 reveal(adjacent);
             }
+
+        }
+        if (square.isMine()) {
+            gameOver = true;
         }
     }
 
