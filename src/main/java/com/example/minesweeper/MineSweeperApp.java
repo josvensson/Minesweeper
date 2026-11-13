@@ -36,12 +36,14 @@ public class MineSweeperApp extends Application {
 
                 //BUTTON OCH KNAPP LOGIK HÄR
                 button.setPrefSize(40, 40);
-                button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");                button.setOnMouseClicked(event -> {
+                button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");
+                button.setOnMouseClicked(event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
                         board.reveal(square);
                         updateBoard(board, buttons);
                     } else if (event.getButton() == MouseButton.SECONDARY) {
-                        button.setText("\uD83D\uDEA9");
+                        square.setFlagged(!square.isFlagged());
+                        updateBoard(board, buttons);
 
                     }
                 });
@@ -76,8 +78,12 @@ public class MineSweeperApp extends Application {
                 Square square = board.getSquare(row, col);
                 Button button = buttons[row][col];
 
-                if (square.isRevealed()) {
-                    button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");                    if (square.isMine()) {
+                if (square.isFlagged()) {
+                    button.setText("\uD83D\uDEA9");
+
+                } else if (square.isRevealed()) {
+                    button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");
+                    if (square.isMine()) {
                         button.setText("\uD83D\uDCA3");
                     } else {
                         int mines = square.getNearbyMines();
@@ -89,8 +95,10 @@ public class MineSweeperApp extends Application {
                         }
                     }
                 } else {
+                    button.setText("");
                     //ICKE REVEALAD RUTA
-                    button.setStyle("-fx-background-color: #FFF3E6;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FFC8DE;" + "-fx-border-width: 1;" + "-fx-font-weight: bold;");                }
+                    button.setStyle("-fx-background-color: #FFF3E6;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FFC8DE;" + "-fx-border-width: 1;" + "-fx-font-weight: bold;");
+                }
             }
         }
     }

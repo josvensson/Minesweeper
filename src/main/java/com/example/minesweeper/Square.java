@@ -40,6 +40,10 @@ public class Square {
         return revealed;
     }
 
+    public void setFlagged(boolean flagged) {
+        this.flagged = flagged;
+    }
+
     public void setRevealed(boolean revealed) {
         this.revealed = revealed;
     }
