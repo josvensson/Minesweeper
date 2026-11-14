@@ -103,8 +103,7 @@ public class Board {
         }
         square.setRevealed(true);
         if (square.getNearbyMines() == 0) {
-            List<Square> adjacentSquares =
-                    getAdjacentSquares(square.getRow(), square.getCol());
+            List<Square> adjacentSquares = getAdjacentSquares(square.getRow(), square.getCol());
             for (Square adjacent : adjacentSquares) {
                 reveal(adjacent);
             }
@@ -126,7 +125,31 @@ public class Board {
         }
         return true;
     }
+
+    public int getFlagCount() {
+        int flagCount = 0;
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                Square square = getSquare(row, col);
+                if (square.isFlagged()) {
+                    flagCount++;
+
+                }
+            }
+        }
+        return flagCount;
+
+    }
+
+    public int getRemainingMines() {
+        int remainingMines = mineCount - getFlagCount();
+        if (remainingMines < 0) {
+            return 0;
+        }
+        return remainingMines;
+    }
 }
+
 
 
 
