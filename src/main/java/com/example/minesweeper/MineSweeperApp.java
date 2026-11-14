@@ -13,7 +13,22 @@ import javafx.stage.Stage;
 import javafx.geometry.Pos;
 
 public class MineSweeperApp extends Application {
+    private static final String HIDDEN_STYLE =
+            "-fx-background-color: #FFB6D9;" +
+                    "-fx-background-radius: 10;" +
+                    "-fx-border-radius: 10;" +
+                    "-fx-border-color: #FF4FA3;" +
+                    "-fx-border-width: 0.5;";
+
+    private static final String REVEALED_STYLE =
+            "-fx-background-color: #FFF1B6;" +
+                    "-fx-background-radius: 10;" +
+                    "-fx-border-radius: 10;" +
+                    "-fx-border-color: #D9C56A;" +
+                    "-fx-border-width: 0.5;";
+
     @Override
+
     public void start(Stage stage) {
         //GRIDPANE SKAPAR ETT RUTNÄT Layouten i själva scenen
         // 1. LAYOUTS
@@ -49,7 +64,7 @@ public class MineSweeperApp extends Application {
 
                 //BUTTON OCH KNAPP LOGIK HÄR
                 button.setPrefSize(40, 40);
-                button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");
+                button.setStyle(HIDDEN_STYLE);
                 button.setOnMouseClicked(event -> {
                     if (board.isGameOver()) {
                         return;
@@ -116,11 +131,17 @@ public class MineSweeperApp extends Application {
 
                 if (square.isFlagged()) {
                     button.setText("\uD83D\uDEA9");
+                    button.setStyle(HIDDEN_STYLE);
 
                 } else if (square.isRevealed()) {
-                    button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");
+                    button.setStyle(REVEALED_STYLE);
                     if (square.isMine()) {
                         button.setText("\uD83D\uDCA3");
+                        button.setStyle("-fx-background-color: #FF6B6B;" +
+                                "-fx-background-radius: 10;" +
+                                "-fx-border-radius: 10;" +
+                                "-fx-border-color: #CC4444;" +
+                                "-fx-border-width: 0.5;");
                     } else {
                         int mines = square.getNearbyMines();
 
@@ -133,7 +154,7 @@ public class MineSweeperApp extends Application {
                 } else {
                     button.setText("");
                     //ICKE REVEALAD RUTA
-                    button.setStyle("-fx-background-color: #FFF3E6;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FFC8DE;" + "-fx-border-width: 1;" + "-fx-font-weight: bold;");
+                    button.setStyle(HIDDEN_STYLE);
                 }
             }
         }
