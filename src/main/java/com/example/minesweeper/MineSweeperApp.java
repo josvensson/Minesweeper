@@ -4,9 +4,11 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.geometry.Pos;
 
@@ -17,12 +19,22 @@ public class MineSweeperApp extends Application {
         // 1. LAYOUTS
         GridPane gridPane = new GridPane();
         gridPane.setAlignment(Pos.CENTER);
-        gridPane.setStyle("-fx-background-color: linear-gradient(to bottom, #B8F2E6, #FFF1B6);");
+
 
         // 2. KOMPONENTER
         Board board = new Board();
         board.placeMines();
         board.calculateNearbyMines();
+
+        Label mineCounter = new Label();
+        mineCounter.setText("Mines: " + board.getRemainingMines());
+
+        VBox root = new VBox(mineCounter, gridPane);
+        root.setAlignment(Pos.CENTER);
+        root.setSpacing(10);
+        root.setStyle("-fx-background-color: linear-gradient(to bottom, #B8F2E6, #FFF1B6);");
+
+
         //Sparar alla knappar så att spelplanen kan uppdateras efter reveal() metod.
         Button[][] buttons = new Button[8][8];
 
@@ -66,6 +78,7 @@ public class MineSweeperApp extends Application {
                         //HÖGERKLICKVILLKOR
                     } else if (event.getButton() == MouseButton.SECONDARY) {
                         square.setFlagged(!square.isFlagged());
+                        mineCounter.setText("Mines: " + board.getRemainingMines());
                         updateBoard(board, buttons);
 
                     }
@@ -78,7 +91,7 @@ public class MineSweeperApp extends Application {
 
         //Scene  är allt som finns i fönstret
         // 5. SCENE
-        Scene scene = new Scene(gridPane, 600, 600);
+        Scene scene = new Scene(root, 600, 600);
 
         // 6. STAGE-INSTÄLLNINGAR
         //STAGE är själva fönstret
