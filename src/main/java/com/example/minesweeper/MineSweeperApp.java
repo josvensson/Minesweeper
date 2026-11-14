@@ -39,19 +39,31 @@ public class MineSweeperApp extends Application {
                 button.setPrefSize(40, 40);
                 button.setStyle("-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 1;");
                 button.setOnMouseClicked(event -> {
-                    if (board.isGameOver()){
+                    if (board.isGameOver()) {
                         return;
                     }
+                    //VÄNSTERKLICKVILLKOR
                     if (event.getButton() == MouseButton.PRIMARY) {
                         board.reveal(square);
                         updateBoard(board, buttons);
-                        if (board.isGameOver()){
-                            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                            alert.setTitle("Game Over");
-                            alert.setHeaderText(null);
-                            alert.setContentText("You hit a mine!");
-                            alert.showAndWait();
+                        //FÖRLUSTVILLKOR
+                        if (board.isGameOver()) {
+                            Alert alertLost = new Alert(Alert.AlertType.INFORMATION);
+                            alertLost.setTitle("Game Over");
+                            alertLost.setHeaderText(null);
+                            alertLost.setContentText("You hit a mine!");
+                            alertLost.showAndWait();
                         }
+                        //VINSTVILLKOR - Lägger in gameover för att även avsluta spelet
+                        else if (board.hasWon()) {
+                            board.setGameOver(true);
+                            Alert alertWon = new Alert(Alert.AlertType.INFORMATION);
+                            alertWon.setTitle("Victory");
+                            alertWon.setHeaderText(null);
+                            alertWon.setContentText("You won!");
+                            alertWon.showAndWait();
+                        }
+                        //HÖGERKLICKVILLKOR
                     } else if (event.getButton() == MouseButton.SECONDARY) {
                         square.setFlagged(!square.isFlagged());
                         updateBoard(board, buttons);
