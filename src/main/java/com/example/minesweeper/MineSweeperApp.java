@@ -13,46 +13,114 @@ import javafx.stage.Stage;
 import javafx.geometry.Pos;
 
 public class MineSweeperApp extends Application {
-    private static final String HIDDEN_STYLE =
-            "-fx-background-color: #FFB6D9;" +
-                    "-fx-background-radius: 10;" +
-                    "-fx-border-radius: 10;" +
-                    "-fx-border-color: #FF4FA3;" +
-                    "-fx-border-width: 0.5;";
 
-    private static final String REVEALED_STYLE =
-            "-fx-background-color: #FFF1B6;" +
-                    "-fx-background-radius: 10;" +
-                    "-fx-border-radius: 10;" +
-                    "-fx-border-color: #D9C56A;" +
-                    "-fx-border-width: 0.5;";
+    //==========================
+    // FÄRGSTILAR
+    //==========================
+    private static final String HIDDEN_STYLE = "-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 0.5;";
+    private static final String REVEALED_STYLE = "-fx-background-color: #FFF1B6;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #D9C56A;" + "-fx-border-width: 0.5;";
 
+    //==========================
+    // FÄLT
+    //==========================
+    private final GridPane gridPane = new GridPane();
+    private Board board = new Board();
+    private Button[][] buttons = new Button[8][8];
+
+    //==========================
+    // STARTMETODEN
+    //==========================
     @Override
-
     public void start(Stage stage) {
-        //GRIDPANE SKAPAR ETT RUTNÄT Layouten i själva scenen
-        // 1. LAYOUTS
-        GridPane gridPane = new GridPane();
         gridPane.setAlignment(Pos.CENTER);
-
-
-        // 2. KOMPONENTER
-        Board board = new Board();
         board.placeMines();
         board.calculateNearbyMines();
 
+        // Skapar antal minor remaining Label
         Label mineCounter = new Label();
         mineCounter.setText("Mines: " + board.getRemainingMines());
 
-        VBox root = new VBox(mineCounter, gridPane);
+        // Startar ett nytt spel när man klickar på smiley knappen
+        Button newGameButton = new Button("\uD83D\uDE00");
+        newGameButton.setOnAction(event -> newGame(mineCounter));
+
+        VBox root = new VBox(mineCounter, gridPane, newGameButton);
         root.setAlignment(Pos.CENTER);
         root.setSpacing(10);
         root.setStyle("-fx-background-color: linear-gradient(to bottom, #B8F2E6, #FFF1B6);");
 
+        // Skapar spelplanen
+        createBoard(mineCounter);
 
-        //Sparar alla knappar så att spelplanen kan uppdateras efter reveal() metod.
-        Button[][] buttons = new Button[8][8];
+        // Bilder
+        Image icon = new Image(getClass().getResourceAsStream("/com/example/minesweeper/icon1.png"));
 
+        // Scene - Allt inuti fönstret
+        Scene scene = new Scene(root, 600, 600);
+
+        // Stage - Fönstret - Inställningar
+        // Setscene = Visa den här scenen i mitt fönster utan den har den inget innehåll
+        stage.setScene(scene);
+        stage.setTitle("MineSweeper");
+        stage.setResizable(false);
+        stage.getIcons().add(icon);
+        stage.show();
+    }
+
+    //==========================
+    // UPDATERA SPELPLANEN
+    //==========================
+
+    /**
+     * Uppdaterar hela spelplanen i GUI utifrån spelplanens nuvarande tillstånd
+     * visar flaggor, minor och antal angränsande minor för varje ruta
+     */
+    private void updateBoard(Board board, Button[][] buttons) {
+
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                Square square = board.getSquare(row, col);
+                Button button = buttons[row][col];
+
+                // Flaggad ruta
+                if (square.isFlagged()) {
+                    button.setText("\uD83D\uDEA9");
+                    button.setStyle(HIDDEN_STYLE);
+                    // Öppnad ruta
+                } else if (square.isRevealed()) {
+                    button.setStyle(REVEALED_STYLE);
+                    // Visa mina
+                    if (square.isMine()) {
+                        button.setText("\uD83D\uDCA3");
+                        button.setStyle("-fx-background-color: #FF6B6B;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #CC4444;" + "-fx-border-width: 0.5;");
+                    } else {
+                        int mines = square.getNearbyMines();
+                        // Tom ruta
+                        if (mines == 0) {
+                            button.setText("");
+                            // Visa antal angränsande minor
+                        } else {
+                            button.setText(String.valueOf(mines));
+                        }
+                    }
+                    // Oöppnad ruta
+                } else {
+                    button.setText("");
+                    button.setStyle(HIDDEN_STYLE);
+                }
+            }
+        }
+    }
+
+    //==========================
+    // SKAPA SPELPLAN
+    //==========================
+
+    /**
+     * Skapar spelplanens knappar och kopplar dom
+     * till motsvarande Squareobjekt
+     */
+    private void createBoard(Label mineCounter) {
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++) {
 
@@ -62,7 +130,7 @@ public class MineSweeperApp extends Application {
 
                 Square square = board.getSquare(row, col);
 
-                //BUTTON OCH KNAPP LOGIK HÄR
+                // Hanterar vänster - högerklick logik här. Primary = Vänster : Secondary = Höger
                 button.setPrefSize(40, 40);
                 button.setStyle(HIDDEN_STYLE);
                 button.setOnMouseClicked(event -> {
@@ -92,7 +160,9 @@ public class MineSweeperApp extends Application {
                         }
                         //HÖGERKLICKVILLKOR
                     } else if (event.getButton() == MouseButton.SECONDARY) {
-                        square.setFlagged(!square.isFlagged());
+                        if (!square.isRevealed()) {
+                            square.setFlagged(!square.isFlagged());
+                        }
                         mineCounter.setText("Mines: " + board.getRemainingMines());
                         updateBoard(board, buttons);
 
@@ -101,63 +171,23 @@ public class MineSweeperApp extends Application {
                 gridPane.add(button, col, row);
             }
         }
-        // 4. BILDER
-        Image icon = new Image(getClass().getResourceAsStream("/com/example/minesweeper/icon1.png"));
-
-        //Scene  är allt som finns i fönstret
-        // 5. SCENE
-        Scene scene = new Scene(root, 600, 600);
-
-        // 6. STAGE-INSTÄLLNINGAR
-        //STAGE är själva fönstret
-        //Setscene = Visa den här scenen i mitt fönster utan den har den inget innehåll
-        stage.setScene(scene);
-        stage.setTitle("MineSweeper");
-        stage.setResizable(false);
-        stage.getIcons().add(icon);
-
-        // 7. VISA FÖNSTER
-        stage.show();
     }
 
-    //Uppdaterar hea spelplanen i GUI
-    // metoden går igenom alla rutor och visar innehållet för dom rutor som har blivit revealade.
-    private void updateBoard(Board board, Button[][] buttons) {
+    //==========================
+    // NYTT SPEL
+    //==========================
+    private void newGame(Label mineCounter) {
+        board = new Board();
+        board.placeMines();
+        board.calculateNearbyMines();
 
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
-                Square square = board.getSquare(row, col);
-                Button button = buttons[row][col];
+        gridPane.getChildren().clear();
 
-                if (square.isFlagged()) {
-                    button.setText("\uD83D\uDEA9");
-                    button.setStyle(HIDDEN_STYLE);
+        buttons = new Button[8][8];
 
-                } else if (square.isRevealed()) {
-                    button.setStyle(REVEALED_STYLE);
-                    if (square.isMine()) {
-                        button.setText("\uD83D\uDCA3");
-                        button.setStyle("-fx-background-color: #FF6B6B;" +
-                                "-fx-background-radius: 10;" +
-                                "-fx-border-radius: 10;" +
-                                "-fx-border-color: #CC4444;" +
-                                "-fx-border-width: 0.5;");
-                    } else {
-                        int mines = square.getNearbyMines();
-
-                        if (mines == 0) {
-                            button.setText("");
-                        } else {
-                            button.setText(String.valueOf(mines));
-                        }
-                    }
-                } else {
-                    button.setText("");
-                    //ICKE REVEALAD RUTA
-                    button.setStyle(HIDDEN_STYLE);
-                }
-            }
-        }
+        mineCounter.setText("Mines: " + board.getRemainingMines());
+        createBoard(mineCounter);
     }
 }
+
 
