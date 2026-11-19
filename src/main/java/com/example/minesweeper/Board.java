@@ -9,7 +9,7 @@ public class Board {
     private int cols = 8;
     private int mineCount = 9;
     private boolean gameOver;
-    private Square[][] squares;
+    private final Square[][] squares;
 
     public boolean isGameOver() {
         return gameOver;
@@ -35,7 +35,7 @@ public class Board {
     }
 
     //random(rows) istället för siffra för att göra den dynamisk!
-    public void placeMines() {
+    public void placeMines(int startRow, int startCol) {
         Random random = new Random();
         int placedMines = 0;
 
@@ -43,6 +43,10 @@ public class Board {
             int row = random.nextInt(rows);
             int col = random.nextInt(cols);
             Square square = getSquare(row, col);
+
+            if (row == startRow && col == startCol) {
+                continue;
+            }
             if (!square.isMine()) {
                 square.setMine();
                 placedMines++;
@@ -147,6 +151,19 @@ public class Board {
             return 0;
         }
         return remainingMines;
+    }
+
+
+    public void revealAllMines() {
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                Square square = getSquare(row, col);
+
+                if (square.isMine()) {
+                    square.setRevealed(true);
+                }
+            }
+        }
     }
 }
 

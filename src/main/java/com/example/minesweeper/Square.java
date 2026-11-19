@@ -2,8 +2,8 @@ package com.example.minesweeper;
 
 public class Square {
     //Attributer
-    private int row;
-    private int col;
+    private final int row;
+    private final int col;
     private int nearbyMines;
     private boolean mine;
     private boolean flagged;

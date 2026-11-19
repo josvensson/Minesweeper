@@ -19,13 +19,14 @@ public class MineSweeperApp extends Application {
     //==========================
     private static final String HIDDEN_STYLE = "-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 0.5;";
     private static final String REVEALED_STYLE = "-fx-background-color: #FFF1B6;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #D9C56A;" + "-fx-border-width: 0.5;";
-
+    private static final String MINE_STYLE = "-fx-background-color: #FF6B6B;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #CC4444;" + "-fx-border-width: 0.5;";
     //==========================
     // FÄLT
     //==========================
     private final GridPane gridPane = new GridPane();
     private Board board = new Board();
     private Button[][] buttons = new Button[8][8];
+    private boolean firstClick = true;
 
     //==========================
     // STARTMETODEN
@@ -33,8 +34,7 @@ public class MineSweeperApp extends Application {
     @Override
     public void start(Stage stage) {
         gridPane.setAlignment(Pos.CENTER);
-        board.placeMines();
-        board.calculateNearbyMines();
+
 
         // Skapar antal minor remaining Label
         Label mineCounter = new Label();
@@ -92,7 +92,7 @@ public class MineSweeperApp extends Application {
                     // Visa mina
                     if (square.isMine()) {
                         button.setText("\uD83D\uDCA3");
-                        button.setStyle("-fx-background-color: #FF6B6B;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #CC4444;" + "-fx-border-width: 0.5;");
+                        button.setStyle(MINE_STYLE);
                     } else {
                         int mines = square.getNearbyMines();
                         // Tom ruta
@@ -139,10 +139,17 @@ public class MineSweeperApp extends Application {
                     }
                     //VÄNSTERKLICKVILLKOR
                     if (event.getButton() == MouseButton.PRIMARY) {
+                        if (firstClick) {
+                            board.placeMines(square.getRow(), square.getCol());
+                            board.calculateNearbyMines();
+                            firstClick = false;
+                        }
                         board.reveal(square);
                         updateBoard(board, buttons);
                         //FÖRLUSTVILLKOR
                         if (board.isGameOver()) {
+                            board.revealAllMines();
+                            updateBoard(board, buttons);
                             Alert alertLost = new Alert(Alert.AlertType.INFORMATION);
                             alertLost.setTitle("Game Over");
                             alertLost.setHeaderText(null);
@@ -178,8 +185,8 @@ public class MineSweeperApp extends Application {
     //==========================
     private void newGame(Label mineCounter) {
         board = new Board();
-        board.placeMines();
-        board.calculateNearbyMines();
+        firstClick = true;
+
 
         gridPane.getChildren().clear();
 
