@@ -11,6 +11,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.geometry.Pos;
+import javafx.geometry.Insets;
 
 public class MineSweeperApp extends Application {
 
@@ -45,18 +46,23 @@ public class MineSweeperApp extends Application {
         newGameButton.setOnAction(event -> newGame(mineCounter));
 
         VBox root = new VBox(mineCounter, gridPane, newGameButton);
-        root.setAlignment(Pos.CENTER);
+        root.setAlignment(Pos.TOP_CENTER);
         root.setSpacing(10);
-        root.setStyle("-fx-background-color: linear-gradient(to bottom, #B8F2E6, #FFF1B6);");
+        root.setPadding(new Insets(150, 0, 0, 0));
+        String bg = getClass().getResource("/com/example/minesweeper/background-dark.png").toExternalForm();
+        root.setStyle(
+                "-fx-background-image: url('" + bg + "');" +
+                        "-fx-background-repeat: no-repeat;" +
+                        "-fx-background-position: center center;"
+        );
 
         // Skapar spelplanen
         createBoard(mineCounter);
 
         // Bilder
         Image icon = new Image(getClass().getResourceAsStream("/com/example/minesweeper/icon1.png"));
-
         // Scene - Allt inuti fönstret
-        Scene scene = new Scene(root, 600, 600);
+        Scene scene = new Scene(root, 800, 600);
 
         // Stage - Fönstret - Inställningar
         // Setscene = Visa den här scenen i mitt fönster utan den har den inget innehåll
