@@ -18,9 +18,10 @@ public class MineSweeperApp extends Application {
     //==========================
     // FÄRGSTILAR
     //==========================
-    private static final String HIDDEN_STYLE = "-fx-background-color: #FFB6D9;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #FF4FA3;" + "-fx-border-width: 0.5;";
-    private static final String REVEALED_STYLE = "-fx-background-color: #FFF1B6;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #D9C56A;" + "-fx-border-width: 0.5;";
-    private static final String MINE_STYLE = "-fx-background-color: #FF6B6B;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #CC4444;" + "-fx-border-width: 0.5;";
+    private static final String HIDDEN_STYLE = "-fx-background-color: #2a1466;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #ff2bd6;" + "-fx-border-width: 1.5;" + "-fx-effect: dropshadow(gaussian, #ff2bd6, 8, 0.3, 0, 0);";
+    private static final String REVEALED_STYLE = "-fx-background-color: #0f0b2e;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #32286e;" + "-fx-border-width: 0.75;";
+    private static final String MINE_STYLE = "-fx-background-color: #ff3b4d;" + "-fx-background-radius: 10;" + "-fx-border-radius: 10;" + "-fx-border-color: #ffffff;" + "-fx-border-width: 1;";
+    private static final String[] NUMBER_COLORS = {"", "#38f0ff", "#39ff88", "#fff23a", "#ff9f1c", "#ff2bd6", "#ff3b4d", "#b388ff", "#ffffff"};
     //==========================
     // FÄLT
     //==========================
@@ -40,21 +41,19 @@ public class MineSweeperApp extends Application {
         // Skapar antal minor remaining Label
         Label mineCounter = new Label();
         mineCounter.setText("Mines: " + board.getRemainingMines());
+        mineCounter.setStyle("-fx-text-fill: #F4C95D; -fx-font-size: 20px; -fx-font-weight: bold;");
 
         // Startar ett nytt spel när man klickar på smiley knappen
         Button newGameButton = new Button("\uD83D\uDE00");
         newGameButton.setOnAction(event -> newGame(mineCounter));
+        newGameButton.setStyle("-fx-background-color: #2a1466; -fx-text-fill: white; -fx-border-color: #ff2bd6; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 18px;");
 
         VBox root = new VBox(mineCounter, gridPane, newGameButton);
         root.setAlignment(Pos.TOP_CENTER);
         root.setSpacing(10);
         root.setPadding(new Insets(150, 0, 0, 0));
         String bg = getClass().getResource("/com/example/minesweeper/background-dark.png").toExternalForm();
-        root.setStyle(
-                "-fx-background-image: url('" + bg + "');" +
-                        "-fx-background-repeat: no-repeat;" +
-                        "-fx-background-position: center center;"
-        );
+        root.setStyle("-fx-background-image: url('" + bg + "');" + "-fx-background-repeat: no-repeat;" + "-fx-background-position: center center;");
 
         // Skapar spelplanen
         createBoard(mineCounter);
@@ -90,8 +89,8 @@ public class MineSweeperApp extends Application {
 
                 // Flaggad ruta
                 if (square.isFlagged()) {
-                    button.setText("\uD83D\uDEA9");
-                    button.setStyle(HIDDEN_STYLE);
+                    button.setText("\u2691"); // FLAGGA
+                    button.setStyle(HIDDEN_STYLE + "; -fx-text-fill: #E53935;" + " -fx-font-size: 14px;" + " -fx-font-weight: bold;"+ " -fx-padding: 0;");
                     // Öppnad ruta
                 } else if (square.isRevealed()) {
                     button.setStyle(REVEALED_STYLE);
@@ -107,6 +106,7 @@ public class MineSweeperApp extends Application {
                             // Visa antal angränsande minor
                         } else {
                             button.setText(String.valueOf(mines));
+                            button.setStyle(REVEALED_STYLE + "-fx-text-fill: " + NUMBER_COLORS[mines] + "; -fx-font-weight: bold; -fx-font-size: 16px;");
                         }
                     }
                     // Oöppnad ruta
