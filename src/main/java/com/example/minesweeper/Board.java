@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Random;
 
 public class Board {
-    private int rows = 8;
-    private int cols = 8;
-    private int mineCount = 9;
+    private final int rows = 8;
+    private final int cols = 8;
+    private final int mineCount = 9;
     private boolean gameOver;
     private final Square[][] squares;
 
@@ -26,7 +26,6 @@ public class Board {
             for (int col = 0; col < cols; col++) {
                 squares[row][col] = new Square(row, col);
             }
-            System.out.println();
         }
     }
 
@@ -105,16 +104,19 @@ public class Board {
         if (square.isRevealed() || square.isFlagged()) {
             return;
         }
+
         square.setRevealed(true);
+
+        if (square.isMine()) {
+            gameOver = true;
+            return;
+        }
+
         if (square.getNearbyMines() == 0) {
             List<Square> adjacentSquares = getAdjacentSquares(square.getRow(), square.getCol());
             for (Square adjacent : adjacentSquares) {
                 reveal(adjacent);
             }
-
-        }
-        if (square.isMine()) {
-            gameOver = true;
         }
     }
 
