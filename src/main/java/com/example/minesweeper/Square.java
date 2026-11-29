@@ -37,6 +37,7 @@ public class Square {
     }
 
     public boolean isRevealed() {
+
         return revealed;
     }
 
@@ -56,12 +57,5 @@ public class Square {
         this.nearbyMines = nearbyMines;
     }
 
-    //public void toggleFlag(){
-    // PSEUDOKOD
-    //	IF rutan inte är öppnad
-    //
-    //	byt flaggad från true till false
-    //	eller false till true
-    //
-    //	END IF}
+
 }

@@ -48,10 +48,10 @@ public class MineSweeperApp extends Application {
         newGameButton.setOnAction(event -> newGame(mineCounter));
         newGameButton.setStyle("-fx-background-color: #2a1466; -fx-text-fill: white; -fx-border-color: #ff2bd6; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 18px;");
 
-        VBox root = new VBox(mineCounter, gridPane, newGameButton);
+        VBox root = new VBox(newGameButton, mineCounter, gridPane);
         root.setAlignment(Pos.TOP_CENTER);
         root.setSpacing(10);
-        root.setPadding(new Insets(150, 0, 0, 0));
+        root.setPadding(new Insets(100, 0, 0, 0));
         String bg = getClass().getResource("/com/example/minesweeper/background-dark.png").toExternalForm();
         root.setStyle("-fx-background-image: url('" + bg + "');" + "-fx-background-repeat: no-repeat;" + "-fx-background-position: center center;");
 
@@ -72,6 +72,7 @@ public class MineSweeperApp extends Application {
         stage.show();
     }
 
+
     //==========================
     // UPDATERA SPELPLANEN
     //==========================
@@ -90,7 +91,7 @@ public class MineSweeperApp extends Application {
                 // Flaggad ruta
                 if (square.isFlagged()) {
                     button.setText("\u2691"); // FLAGGA
-                    button.setStyle(HIDDEN_STYLE + "; -fx-text-fill: #E53935;" + " -fx-font-size: 14px;" + " -fx-font-weight: bold;"+ " -fx-padding: 0;");
+                    button.setStyle(HIDDEN_STYLE + "; -fx-text-fill: #E53935;" + " -fx-font-size: 14px;" + " -fx-font-weight: bold;" + " -fx-padding: 0;");
                     // Öppnad ruta
                 } else if (square.isRevealed()) {
                     button.setStyle(REVEALED_STYLE);
